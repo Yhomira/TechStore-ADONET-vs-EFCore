@@ -30,7 +30,7 @@ while (!salir)
             case "3": VentaExitosa(); break;
             case "4": VentaConRollback(); break;
             case "5": Reporte(); break;
-            // case "6": Rendimiento.Ejecutar(CadenaAdo, cadenaEf); break;   // se activa en el Paso 8
+            case "6": Rendimiento.Ejecutar(CadenaAdo, cadenaEf); break;   // se activa en el Paso 8
             case "0": salir = true; break;
             default: Console.WriteLine("Opción no válida."); break;
         }

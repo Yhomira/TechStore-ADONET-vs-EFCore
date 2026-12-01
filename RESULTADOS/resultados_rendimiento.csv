@@ -1,0 +1,15 @@
+Escenario;ADO_ms;EF_ms;Relacion
+1. Leer 1.000 (EF con seguimiento);2.29;20.68;9.02
+1. Leer 1.000 (EF AsNoTracking);2.29;3.69;1.61
+1. Leer 10.000 (EF con seguimiento);15.90;99.79;6.27
+1. Leer 10.000 (EF AsNoTracking);15.90;33.51;2.11
+1. Leer 50.000 (EF con seguimiento);76.86;163.80;2.13
+1. Leer 50.000 (EF AsNoTracking);76.86;75.42;0.98
+2. Buscar por Id (1,000 búsquedas);212.49;398.85;1.88
+3. Buscar con filtros (100 veces);2629.08;2900.93;1.10
+4. Insertar 1,000 uno a uno;595.18;798.40;1.34
+4. Insertar 1,000 en bloque;32.41;118.08;3.64
+5. Ajustar precios (EF entidades);39.59;411.62;10.40
+5. Ajustar precios (EF ExecuteUpdate);39.59;47.07;1.19
+6. Reporte ventas por categoría;18.50;26.49;1.43
+7. Venta transaccional (100 ventas x 3);244.86;235.46;0.96
