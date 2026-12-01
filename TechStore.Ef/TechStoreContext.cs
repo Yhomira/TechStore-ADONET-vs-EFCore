@@ -40,6 +40,7 @@ public class TechStoreContext : DbContext
             e.Property(x => x.Codigo).HasMaxLength(20).IsRequired();
             e.Property(x => x.Nombre).HasMaxLength(100).IsRequired();
             e.Property(x => x.Precio).HasPrecision(10, 2);
+            e.Property(x => x.Marca).HasMaxLength(50);   // NUEVO: columna Marca
             e.HasIndex(x => x.Codigo).IsUnique();
             e.HasOne(x => x.Categoria).WithMany(c => c.Productos)
              .HasForeignKey(x => x.IdCategoria).OnDelete(DeleteBehavior.Restrict);
