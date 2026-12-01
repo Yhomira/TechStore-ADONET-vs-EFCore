@@ -10,7 +10,7 @@ public class ProductoRepositorioAdo : IProductoRepositorio
     private readonly string _cadena;
     public ProductoRepositorioAdo(string cadena) => _cadena = cadena;
 
-    private const string Columnas = "IdProducto, Codigo, Nombre, Precio, Stock, IdCategoria";
+    private const string Columnas = "IdProducto, Codigo, Nombre, Precio, Stock, IdCategoria, Marca";
 
     private static Producto Mapear(SqlDataReader r) => new Producto
     {
@@ -19,7 +19,8 @@ public class ProductoRepositorioAdo : IProductoRepositorio
         Nombre = r.GetString(2),
         Precio = r.GetDecimal(3),
         Stock = r.GetInt32(4),
-        IdCategoria = r.GetInt32(5)
+        IdCategoria = r.GetInt32(5),
+        Marca = r.IsDBNull(6) ? null : r.GetString(6)
     };
 
     private static List<Producto> Leer(SqlCommand cmd)
@@ -75,14 +76,15 @@ public class ProductoRepositorioAdo : IProductoRepositorio
         using var con = new SqlConnection(_cadena);
         con.Open();
         using var cmd = new SqlCommand(
-            "INSERT INTO Producto (Codigo, Nombre, Precio, Stock, IdCategoria) " +
-            "VALUES (@codigo, @nombre, @precio, @stock, @idCategoria); " +
+            "INSERT INTO Producto (Codigo, Nombre, Precio, Stock, IdCategoria, Marca) " +
+            "VALUES (@codigo, @nombre, @precio, @stock, @idCategoria, @marca); " +
             "SELECT CAST(SCOPE_IDENTITY() AS INT);", con);
         cmd.Parameters.AddWithValue("@codigo", p.Codigo);
         cmd.Parameters.AddWithValue("@nombre", p.Nombre);
         cmd.Parameters.Add(Prm.Dec("@precio", p.Precio));
         cmd.Parameters.AddWithValue("@stock", p.Stock);
         cmd.Parameters.AddWithValue("@idCategoria", p.IdCategoria);
+        cmd.Parameters.AddWithValue("@marca", (object?)p.Marca ?? DBNull.Value);
         return Convert.ToInt32(cmd.ExecuteScalar());
     }
 
@@ -94,8 +96,9 @@ public class ProductoRepositorioAdo : IProductoRepositorio
         tabla.Columns.Add("Precio", typeof(decimal));
         tabla.Columns.Add("Stock", typeof(int));
         tabla.Columns.Add("IdCategoria", typeof(int));
+        tabla.Columns.Add("Marca", typeof(string));
         foreach (var p in productos)
-            tabla.Rows.Add(p.Codigo, p.Nombre, p.Precio, p.Stock, p.IdCategoria);
+            tabla.Rows.Add(p.Codigo, p.Nombre, p.Precio, p.Stock, p.IdCategoria, p.Marca);
 
         using var con = new SqlConnection(_cadena);
         con.Open();
@@ -111,12 +114,13 @@ public class ProductoRepositorioAdo : IProductoRepositorio
         con.Open();
         using var cmd = new SqlCommand(
             "UPDATE Producto SET Codigo = @codigo, Nombre = @nombre, Precio = @precio, " +
-            "Stock = @stock, IdCategoria = @idCategoria WHERE IdProducto = @id", con);
+            "Stock = @stock, IdCategoria = @idCategoria, Marca = @marca WHERE IdProducto = @id", con);
         cmd.Parameters.AddWithValue("@codigo", p.Codigo);
         cmd.Parameters.AddWithValue("@nombre", p.Nombre);
         cmd.Parameters.Add(Prm.Dec("@precio", p.Precio));
         cmd.Parameters.AddWithValue("@stock", p.Stock);
         cmd.Parameters.AddWithValue("@idCategoria", p.IdCategoria);
+        cmd.Parameters.AddWithValue("@marca", (object?)p.Marca ?? DBNull.Value);
         cmd.Parameters.AddWithValue("@id", p.IdProducto);
         return cmd.ExecuteNonQuery() > 0;
     }
